@@ -96,6 +96,8 @@ Monitor Bambu Lab, Klipper/Moonraker, and PrusaLink printers, track filament, ar
     - [Project](https://silverbullet.md/) · `zefhemel/silverbullet`
 - [sketchforge](templates/sketchforge.xml) — A local-first 3D design editor that runs in your browser. Build shapes, cut holes, group parts, import STL files, and export models without accounts, cloud lock-in, or heavyweig...  
     - [Project](https://github.com/Formsmith746/SketchForge-3D) · `ghcr.io/formsmith746/sketchforge-3d:latest`
+- [StorParts](templates/storparts.xml) — Organise your electronic components in racks and drawers, and light up the right drawer with WLED or ESPHome LEDs. Rack designer, search, stock alerts, EN/FR. Personal, non-commercial use.  
+    - [Project](https://github.com/devzwf/storparts) · `devzwf/storparts:latest`
 - [tasks.md](templates/tasks-md.xml) — A self-hosted, Markdown file based task management board.  
     - [Project](https://github.com/BaldissaraMatheus/Tasks.md) · `baldissaramatheus/tasks.md`
 - [Termix](templates/termix.xml) — Termix is an open-source forever free self-hosted SSH (other protocols planned, see Planned Features) server management panel inspired by Nexterm. Its purpose is to provide an a...  
