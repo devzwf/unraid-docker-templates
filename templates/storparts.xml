@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>StorParts</Name>
+  <Repository>devzwf/storparts:latest</Repository>
+  <Registry>https://hub.docker.com/r/devzwf/storparts</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/devzwf/storparts/issues</Support>
+  <Project>https://github.com/devzwf/storparts</Project>
+  <Overview>StorParts organises your electronic components in storage racks and drawers, and lights up the drawer of the part you look for with an addressable LED (WLED or ESPHome; a virtual simulator works without hardware). Rack designer, instant search, stock alerts, users and roles, JSON backup and CSV export, English and French interface.
+Keep it on your LAN or a private VPN: do not expose it to the Internet.
+The container starts as root only to give the Data and Uploads folders to its own user (uid 1000), then runs as that user. On first start, open the Web UI and create the admin account in the setup wizard.
+Personal and non-commercial use only (PolyForm Noncommercial 1.0.0, see LICENSE and COMMERCIAL.md in the project).</Overview>
+  <Category>Tools:Utilities Productivity: HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:5055]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/templates/storparts.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/storparts-logo.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText>StorParts is made and maintained by me. If it saves you some time, you can support my work here </DonateText>
+  <DonateLink>https://ko-fi.com/devzwf</DonateLink>
+  <Requires/>
+  <Config Name="Web UI Port" Target="5055" Default="5055" Mode="tcp" Description="Web interface." Type="Port" Display="always" Required="true" Mask="false">5055</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/storparts/data" Mode="rw" Description="SQLite database (storparts.db) and the session key (.secret_key). Back up this folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/storparts/data</Config>
+  <Config Name="Uploads" Target="/app/uploads" Default="/mnt/user/appdata/storparts/uploads" Mode="rw" Description="Part images and datasheets you upload." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/storparts/uploads</Config>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="Leave empty for SQLite in the Data folder. For MariaDB / MySQL: mysql+pymysql://user:password@host:3306/storparts?charset=utf8mb4" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Secret Key" Target="SECRET_KEY" Default="" Mode="" Description="Signs the session cookies. Leave empty to have one generated and kept in Data/.secret_key. To set your own: openssl rand -hex 32" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <TailscaleStateDir/>
+  <Changes>### 2026.11.28
+- Initial Release</Changes>
+</Container>
