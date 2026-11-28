@@ -63,8 +63,8 @@ This repository currently includes templates for the following apps:
     - [Project](https://github.com/opensensor/lightNVR) · `ghcr.io/opensensor/lightnvr`
 - [LubeLogger](templates/lubelogger.xml) — A self-hosted, open-source vehicle service records and maintainence tracker.  
     - [Project](https://github.com/hargata/lubelog) · `ghcr.io/hargata/lubelogger:latest`
-- [M.I.M.O.S.A](templates/mimosa.xml) — MIMOSA - short for "Mellow_Labs Inventory Management and Organization System Apparatus". Just like a refreshing mimosa, this system will make your life brighter and more organiz...  
-    - [Project](https://github.com/FireMarshmellow/M.I.M.O.S.A) · `devzwf/mimosa:latest`
+- [M.I.M.O.S.A](templates/mimosa.xml) — **Deprecated**, no longer updated (last build August 2024). Upstream is now [Spotlight Storage](https://github.com/FireMarshmellow/Spotlight_Storage); maintained alternative: [StorParts](templates/storparts.xml).  
+    - [Project](https://github.com/FireMarshmellow/Spotlight_Storage) · `devzwf/mimosa:latest`
 - [MySpeed](templates/myspeed.xml) — MySpeed is a Software that helps you keeping track of your network speed. It automatically creates speedtests based on your schedule and displays them in a list.  
     - [Project](https://myspeed.dev/) · `germannewsmaker/myspeed`
 - [nebula-sync](templates/nebula-sync.xml) — Synchronize Pi-hole v6.x configuration to replicas. This project is not a part of the official Pi-hole project, but uses the api provided by Pi-hole instances to perform the syn...  

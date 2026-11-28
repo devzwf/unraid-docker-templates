@@ -2,6 +2,8 @@
 
 All major changes to this project will be documented here.
 ### 2026.11.28
+- **M.I.M.O.S.A**
+  - Deprecated: image no longer updated since August 2024. Upstream renamed Spotlight Storage; maintained alternative: StorParts
 - **StorParts**
   - New addition
 ### 2026.11.16
