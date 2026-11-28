@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/devzwf/storparts/issues</Support>
+  <Support>https://forums.unraid.net/topic/201460-support-devzwf-storparts/</Support>
   <Project>https://github.com/devzwf/storparts</Project>
   <Overview>StorParts organises your electronic components in storage racks and drawers, and lights up the drawer of the part you look for with an addressable LED (WLED or ESPHome; a virtual simulator works without hardware). Rack designer, instant search, stock alerts, users and roles, JSON backup and CSV export, English and French interface.
 Keep it on your LAN or a private VPN: do not expose it to the Internet.
