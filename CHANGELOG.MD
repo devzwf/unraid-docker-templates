@@ -1,6 +1,9 @@
 # Change Log
 
 All major changes to this project will be documented here.
+### 2026.11.29
+- **proxmox-backup-server**
+  - Image switched to the maintained fork ghcr.io/marcinmajsc/pve-backup-server-dockerfiles (PBS 4.2.14); ayufan image no longer updated since PBS 4.2.0. Same paths and settings, existing installs keep their data
 ### 2026.11.28
 - **proxmox-datacenter-manager**
   - Image published automatically for each PDM release (tags latest and x.y.z-zNN), PDM 1.1.10
