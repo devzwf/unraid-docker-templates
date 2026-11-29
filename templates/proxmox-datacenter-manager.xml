@@ -19,29 +19,40 @@ A stand-alone API + GUI product with the following main features for multiple in
 &#xD;
 The Datacenter Manager project has been developed with the objective of providing a centralized overview of all your individual nodes and clusters. It also enables basic management like migrations of virtual guests without any cluster network requirements.&#xD;
 &#xD;
-default login  : root:pdmpdm   (please change)&#xD;
+Login: root (realm Linux PAM). Set the password in the Root Password field (applied at every start). Without it the password is pdmpdm: change it.&#xD;
+&#xD;
+No privileged mode needed. Image tags: latest, or a fixed one like 1.1.10-z00 (PDM version + image build).&#xD;
 &#xD;
 More info : https://forum.proxmox.com/threads/proxmox-datacenter-manager-1-0-stable.177321/&#xD;
-Documentation: https://www.proxmox.com/en/products/proxmox-datacenter-manager/overviewn&#xD;
+Documentation: https://www.proxmox.com/en/products/proxmox-datacenter-manager/overview&#xD;
 </Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>https://[IP]:[PORT:8443]</WebUI>
   <Icon>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/pdm-logo.jpg</Icon>
-  <ExtraParams>--restart unless-stopped  --cgroupns=host --mount type=tmpfs,destination=/run --mount type=tmpfs,destination=/run/lock</ExtraParams>
+  <ExtraParams>--restart unless-stopped --hostname pdm --mount type=tmpfs,destination=/run --stop-timeout 30</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled>1734760535</DateInstalled>
   <DonateText>Don't donate to me! Instead, please donate the creators of the apps, but if you insist </DonateText>
   <DonateLink>https://ko-fi.com/devzwf</DonateLink>
   <Requires/>
-  <Config Name="PDM_TIMEZONE" Target="PDM_TIMEZONE" Default="America/Toronto" Mode="" Description="Timezone" Type="Variable" Display="always" Required="false" Mask="false">America/Toronto</Config>
-  <Config Name="Config" Target="/etc/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/config" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/config</Config>
-  <Config Name="Data" Target="/var/lib/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/data" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/data</Config>
-  <Config Name="Logs" Target="/var/log/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/data" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/logs</Config>
+  <Config Name="Root Password" Target="PASSWORD" Default="" Mode="" Description="Password of root@pam, applied at every start. Leave empty to keep the current one (default pdmpdm)." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Root Password Hash" Target="PASSWORD_HASH" Default="" Mode="" Description="Instead of Root Password: a crypt hash (openssl passwd -6), so the password does not show in docker inspect. Wins over Root Password." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Config" Target="/etc/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/config" Mode="rw" Description="Configuration: remotes, users, tokens, keys and certificate." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/config</Config>
+  <Config Name="Data" Target="/var/lib/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/data" Mode="rw" Description="State: statistics, job state." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/data</Config>
+  <Config Name="Logs" Target="/var/log/proxmox-datacenter-manager" Default="/mnt/user/appdata/proxmox-datacenter-manager/logs" Mode="rw" Description="Task logs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/logs</Config>
   <Config Name="Root" Target="/root" Default="/mnt/user/appdata/proxmox-datacenter-manager/root" Mode="rw" Description="Root home (optional, for shell history etc)" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/proxmox-datacenter-manager/root</Config>
-  <Config Name="Cgroup" Target="/sys/fs/cgroup" Default="/sys/fs/cgroup" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/sys/fs/cgroup</Config>
-  <Config Name="WebUI" Target="8443" Default="8443" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">8443</Config>
-  <Changes>### 2025.12.20
+  <Config Name="WebUI" Target="8443" Default="8443" Mode="tcp" Description="Web interface (https)." Type="Port" Display="always" Required="true" Mask="false">8443</Config>
+  <Changes>### 2026.11.28
+- Image rebuilt and published automatically for each PDM release (tags latest and x.y.z-zNN)
+- Upgrade to PDM 1.1.10
+- New Root Password field (and Root Password Hash in advanced view), applied at every start
+- Timezone: Unraid timezone by default (TZ), the old PDM_TIMEZONE field still wins if set
+- Remove the cgroup mapping, --cgroupns=host and /run/lock: no longer needed
+- Add --hostname pdm and --stop-timeout 30 (clean stop)
+- Fix the default of the Logs path
+- Existing installs: just update the container, config, certificate and users are kept
+### 2025.12.20
 - Upgrade to latest Stable 1.0.1
 - remove beta tag
 - add optional root home mapping
