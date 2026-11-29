@@ -2,6 +2,9 @@
 
 All major changes to this project will be documented here.
 ### 2026.11.28
+- **proxmox-datacenter-manager**
+  - Image published automatically for each PDM release (tags latest and x.y.z-zNN), PDM 1.1.10
+  - Root Password field, Unraid timezone by default; cgroup mapping, --cgroupns=host and /run/lock removed (no longer needed)
 - **M.I.M.O.S.A**
   - Deprecated: image no longer updated since August 2024. Upstream renamed Spotlight Storage; maintained alternative: StorParts
 - **StorParts**
