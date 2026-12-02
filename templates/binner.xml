@@ -1,31 +1,45 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
   <Name>Binner</Name>
   <Repository>devzwf/binner:latest</Repository>
   <Registry>https://hub.docker.com/r/devzwf/binner</Registry>
   <Network>bridge</Network>
   <MyIP/>
-  <Shell>sh</Shell>
+  <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/130478-support-devzwf-binner</Support>
   <Project>https://github.com/replaysMike/Binner</Project>
-  <Overview>Binner is a free open-source parts inventory tracking system you can run locally in Windows or Unix environments. It was created for makers (like myself), hobbyists or professionals to keep track of your parts inventory.</Overview>
-  <Category>Productivity: Tools:</Category>
-  <WebUI>https://[IP]:[PORT:8090]</WebUI>
+  <Overview>Binner is a free open-source parts inventory tracking system for makers, hobbyists and professionals: parts, storage locations, projects and BOMs, label printing, barcode scanning, and part data from DigiKey, Mouser, Arrow, TME and more.
+This image runs the official Binner release. It starts as root only to give the folders to PUID:PGID (99:100 by default), then runs Binner as that user.
+Open the Web UI (HTTPS, self-signed certificate) and log in as admin / admin, then change that password.
+Updating from the old template (Binner 2.6.5 with a /app/db folder): your database keeps working and is upgraded on first start; back up the folder first. To move to the new layout, map that folder to Data (/data) instead of /app/db and add the other folders below. Files attached to parts are only kept with the User Files folder.</Overview>
+  <Category>Productivity: Tools:Utilities</Category>
+  <WebUI>https://[IP]:[PORT:8090]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/templates/binner.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/binner-logo.png</Icon>
-  <ExtraParams/>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <DateInstalled>1667448208</DateInstalled>
-  <DonateText>If you like my work please </DonateText>
-  <DonateLink>https://ko-fi.com/devzwf</DonateLink>
+  <DonateText>Binner is made by Michael Brown and its contributors. Please support the project here </DonateText>
+  <DonateLink>https://github.com/sponsors/replaysMike</DonateLink>
   <Requires/>
-  <Config Name="DB Directory" Target="/app/db" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Logs Directory" Target="/app/logs" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="WebUI" Target="8090" Default="8090" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">8090</Config>
-  <Changes>### 2022.11.03
+  <Config Name="Web UI Port" Target="8090" Default="8090" Mode="tcp" Description="Web interface (HTTPS unless Use HTTPS is false)." Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/binner/data" Mode="rw" Description="Database (binner.db). Back up this folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/binner/data</Config>
+  <Config Name="User Files" Target="/userfiles" Default="/mnt/user/appdata/binner/userfiles" Mode="rw" Description="Files attached to parts (datasheets, images)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/binner/userfiles</Config>
+  <Config Name="Certificates" Target="/certificates" Default="/mnt/user/appdata/binner/certificates" Mode="rw" Description="HTTPS certificate. A self-signed localhost.pfx is created on first start; replace it with your own if you like." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/binner/certificates</Config>
+  <Config Name="Logs" Target="/logs" Default="/mnt/user/appdata/binner/logs" Mode="rw" Description="Log files." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/binner/logs</Config>
+  <Config Name="Use HTTPS" Target="BINNER_USEHTTPS" Default="true|false" Mode="" Description="false for plain HTTP, e.g. behind a reverse proxy (then open http://[IP]:8090)." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Public URL" Target="BINNER_PUBLICURL" Default="" Mode="" Description="Address you reach Binner at, e.g. https://binner.example.com. Needed for the DigiKey API (OAuth return address)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User Binner runs as, and owner of the folders (99 = nobody)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group Binner runs as, and group of the folders (100 = users)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <TailscaleStateDir/>
+  <Changes>### 2026.12.02
+- Binner 2.6.25 (was 2.6.5), image rebuilt on the official release and kept up to date automatically
+- Runs as 99:100 instead of root; new folders: Data (/data), User Files (/userfiles), Certificates, Logs (/logs)
+- Old containers with /app/db keep working (database upgraded on first start); see the overview to move to the new folders
+- Options: Use HTTPS, Public URL, PUID, PGID
+### 2022.11.03
 - Adding support thread
 ### 2022.11.02
--   Initial Release</Changes>
-  <TemplateURL>https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/templates/binner.xml</TemplateURL>
+- Initial Release</Changes>
 </Container>
