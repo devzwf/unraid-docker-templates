@@ -10,7 +10,7 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/129079-support-devzwf-hydroqc2mqtt</Support>
   <Project>https://hydroqc.ca/</Project>
-  <Overview>DEPRECATED: the hydroqc2mqtt project has been archived by its developer and is no longer maintained. Existing installs may stop working at any time if Hydro-Québec changes its website.&#xD;
+  <Overview>DEPRECATED, DO NOT INSTALL: the hydroqc2mqtt project has been archived by its developer and no longer works, since Hydro-Québec now requires multi-factor authentication (MFA) to log in. Replaced by hydroqc-ha, a Home Assistant integration from the same team: https://hydroqc.ca/en/docs/installation/&#xD;
 &#xD;
 This project was created to provide a way to access Hydro-Québec account and winter credit data in Home-Assistant.&#xD;
 &#xD;
@@ -46,7 +46,7 @@ It also includes a separate logic that sends the hourly consumption statistics t
   <Config Name="Contract 0 Log Level" Target="HQ2M_CONTRACTS_0_LOG_LEVEL" Default="INFO" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="false" Mask="false">INFO</Config>
   <Config Name="Contract 0 HTTP Log Level" Target="HQ2M_CONTRACTS_0_HTTP_LOG_LEVEL" Default="WARNING" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="false" Mask="false">WARNING</Config>
   <Changes>### 2026.12.14
-- Deprecated: upstream project archived by its developer, no longer maintained.
+- Deprecated: upstream project archived by its developer, no longer works since Hydro-Québec requires MFA. Replaced by the hydroqc-ha Home Assistant integration.
 ### 2025.01.07
 - Update to reflect the new requierments of v 2.0.0
 ### 2022.09.30

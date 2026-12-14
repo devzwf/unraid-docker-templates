@@ -53,7 +53,7 @@ This repository currently includes templates for the following apps:
     - [Project](https://dockhand.pro/) · `ghcr.io/finsys/hawser:latest`
 - [Homebox](templates/homebox.xml) — Homebox is the inventory and organization system built for the Home User! With a focus on simplicity and ease of use, Homebox is the perfect solution for your home inventory, or...  
     - [Project](https://github.com/sysadminsmedia/homebox) · `ghcr.io/sysadminsmedia/homebox:latest`
-- [hydroqc2mqtt](templates/hydroqc2mqtt.xml) — **Deprecated**, upstream project archived by its developer, no longer maintained. Was: Hydro-Québec account and winter credit data in Home Assistant through MQTT.  
+- [hydroqc2mqtt](templates/hydroqc2mqtt.xml) — **Deprecated**, upstream project archived by its developer, no longer works since Hydro-Québec requires MFA. Replaced by [hydroqc-ha](https://hydroqc.ca/en/docs/installation/), a Home Assistant integration.  
     - [Project](https://hydroqc.ca/) · `registry.gitlab.com/hydroqc/hydroqc2mqtt:latest`
 - [iventoy](templates/iventoy.xml) — iVentoy is an enhanced version of the PXE server. With iVentoy you can boot and install OS on multiple machines at the same time through the network. iVentoy is extremely easy t...  
     - [Project](https://www.iventoy.com/en/index.html) · `devzwf/iventoy:latest`
