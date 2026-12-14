@@ -2,6 +2,7 @@
 <Container version="2">
   <Name>hydroqc2mqtt</Name>
   <Repository>registry.gitlab.com/hydroqc/hydroqc2mqtt:latest</Repository>
+  <Deprecated>true</Deprecated>
   <Registry>https://registry.gitlab.com/hydroqc/hydroqc2mqtt</Registry>
   <Network>bridge</Network>
   <MyIP/>
@@ -9,7 +10,9 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/129079-support-devzwf-hydroqc2mqtt</Support>
   <Project>https://hydroqc.ca/</Project>
-  <Overview>This project was created to provide a way to access Hydro-Québec account and winter credit data in Home-Assistant.&#xD;
+  <Overview>DEPRECATED: the hydroqc2mqtt project has been archived by its developer and is no longer maintained. Existing installs may stop working at any time if Hydro-Québec changes its website.&#xD;
+&#xD;
+This project was created to provide a way to access Hydro-Québec account and winter credit data in Home-Assistant.&#xD;
 &#xD;
 This module use the hydroqc library to fetch all pertinent account information and winter credit signals to be sent to MQTT. It also provide Home-Assistant discovery topics to create all the relevant sensors in Home-Assistant.&#xD;
 &#xD;
@@ -42,7 +45,9 @@ It also includes a separate logic that sends the hourly consumption statistics t
   <Config Name="Contract 0 Preheat duration" Target="HQ2M_CONTRACTS_0_PREHEAT_DURATION_MINUTES" Default="180" Mode="" Description="Duration of the pre-heat period in minute" Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="Contract 0 Log Level" Target="HQ2M_CONTRACTS_0_LOG_LEVEL" Default="INFO" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="false" Mask="false">INFO</Config>
   <Config Name="Contract 0 HTTP Log Level" Target="HQ2M_CONTRACTS_0_HTTP_LOG_LEVEL" Default="WARNING" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="false" Mask="false">WARNING</Config>
-  <Changes>### 2025.01.07
+  <Changes>### 2026.12.14
+- Deprecated: upstream project archived by its developer, no longer maintained.
+### 2025.01.07
 - Update to reflect the new requierments of v 2.0.0
 ### 2022.09.30
 - Update registry

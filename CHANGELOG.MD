@@ -1,6 +1,9 @@
 # Change Log
 
 All major changes to this project will be documented here.
+### 2026.12.14
+- **hydroqc2mqtt**
+  - Deprecated: upstream project archived by its developer, no longer maintained
 ### 2026.11.29
 - **proxmox-backup-server**
   - Image switched to the maintained fork ghcr.io/marcinmajsc/pve-backup-server-dockerfiles (PBS 4.2.14); ayufan image no longer updated since PBS 4.2.0. Same paths and settings, existing installs keep their data
