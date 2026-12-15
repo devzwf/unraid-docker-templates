@@ -6,6 +6,7 @@ All major changes to this project will be documented here.
   - Deprecated: upstream project archived by its developer, no longer works since Hydro-Québec requires MFA. Replaced by the hydroqc-ha Home Assistant integration
 - **wallos**
   - New optional SSRF Allowlist field (SSRF_ALLOWLIST, advanced view): lets Wallos reach webhook, SMTP and OIDC servers on your private network. Left empty, the allowlist of the Admin page is used as before
+  - New PUID and PGID fields (advanced view), 99 and 100 by default: the database and logos now belong to nobody:users instead of 82:82. Existing files are converted when the container starts, data is kept
 ### 2026.11.29
 - **proxmox-backup-server**
   - Image switched to the maintained fork ghcr.io/marcinmajsc/pve-backup-server-dockerfiles (PBS 4.2.14); ayufan image no longer updated since PBS 4.2.0. Same paths and settings, existing installs keep their data

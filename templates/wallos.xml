@@ -25,6 +25,8 @@
   <Config Name="Time Zone" Target="TZ" Default="America/Toronto" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">America/Toronto</Config>
   <Config Name="WebUI" Target="80" Default="8282" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">8282</Config>
   <Config Name="SSRF Allowlist" Target="SSRF_ALLOWLIST" Default="" Mode="" Description="Wallos blocks webhook, SMTP and OIDC addresses on your private network unless they are listed here. Comma-separated hosts or IPs, optional port, e.g. auth.example.com,192.168.1.100:8123. Overrides the allowlist of the Admin page; leave empty to manage it there." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the database and logos. Unraid default: 99." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the database and logos. Unraid default: 100." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
   <Changes>### 2023.11.09
 - Initial Release</Changes>
 </Container>
