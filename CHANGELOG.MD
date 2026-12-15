@@ -1,6 +1,11 @@
 # Change Log
 
 All major changes to this project will be documented here.
+### 2026.12.15
+- **Homebox**
+  - Auth API Key Pepper (HBOX_AUTH_API_KEY_PEPPER) is now always visible, with instructions: it was required but hidden under "Show more settings", so Apply did nothing on a new install. Existing installs updated to v0.26 or later must add this variable by hand
+  - Fix variable name: HBOX_OPTIONS_GITHUB_RELEASE_CHECK instead of HBOX_OPTIONS_CHECK_GITHUB_RELEASE, which Homebox ignored
+  - Mailer Password is now masked
 ### 2026.12.14
 - **hydroqc2mqtt**
   - Deprecated: upstream project archived by its developer, no longer works since Hydro-Québec requires MFA. Replaced by the hydroqc-ha Home Assistant integration
