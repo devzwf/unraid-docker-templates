@@ -24,6 +24,7 @@
   <Config Name="Logos Dir" Target="/var/www/html/images/uploads/logos" Default="/mnt/user/appdata/wallos/logos" Mode="rw" Description="Logos directory" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/wallos/logos</Config>
   <Config Name="Time Zone" Target="TZ" Default="America/Toronto" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">America/Toronto</Config>
   <Config Name="WebUI" Target="80" Default="8282" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">8282</Config>
+  <Config Name="SSRF Allowlist" Target="SSRF_ALLOWLIST" Default="" Mode="" Description="Wallos blocks webhook, SMTP and OIDC addresses on your private network unless they are listed here. Comma-separated hosts or IPs, optional port, e.g. auth.example.com,192.168.1.100:8123. Overrides the allowlist of the Admin page; leave empty to manage it there." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Changes>### 2023.11.09
 - Initial Release</Changes>
 </Container>
