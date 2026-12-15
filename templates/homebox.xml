@@ -23,11 +23,11 @@
   <Config Name="Data Dir" Target="/data" Default="" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/homebox</Config>
   <Config Name="Log Level" Target="HBOX_LOG_LEVEL" Default="info" Mode="" Description="log level to use, can be one of: trace, debug, info, warn, error, critical" Type="Variable" Display="always" Required="false" Mask="false">info</Config>
   <Config Name="Log Format" Target="HBOX_LOG_FORMAT" Default="text" Mode="" Description="log format to use, can be one of: text, json" Type="Variable" Display="always" Required="false" Mask="false">text</Config>
-  <Config Name="Maximum fil upload size" Target="HBOX_WEB_MAX_UPLOAD_SIZE" Default="10" Mode="" Description="maximum file upload size supported in MB" Type="Variable" Display="always" Required="false" Mask="false">10</Config>
+  <Config Name="Maximum file upload size" Target="HBOX_WEB_MAX_UPLOAD_SIZE" Default="10" Mode="" Description="maximum file upload size supported in MB" Type="Variable" Display="always" Required="false" Mask="false">10</Config>
   <Config Name="Web UI port" Target="7745" Default="3100" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">3100</Config>
   <Config Name="Allow Registration" Target="HBOX_OPTIONS_ALLOW_REGISTRATION" Default="true" Mode="" Description="allow users to register themselves" Type="Variable" Display="always" Required="true" Mask="false">true</Config>
-  <Config Name="Check For Github Releases" Target="HBOX_OPTIONS_CHECK_GITHUB_RELEASE" Default="true" Mode="" Description="check for new github releases" Type="Variable" Display="always" Required="false" Mask="false">true</Config>
-  <Config Name="Auth API Key Pepper" Target="HBOX_AUTH_API_KEY_PEPPER" Default="" Mode="" Description="pepper for hashing API keys" Type="Variable" Display="advanced" Required="true" Mask="true"/>
+  <Config Name="Check For Github Releases" Target="HBOX_OPTIONS_GITHUB_RELEASE_CHECK" Default="true" Mode="" Description="check for new github releases" Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Auth API Key Pepper" Target="HBOX_AUTH_API_KEY_PEPPER" Default="" Mode="" Description="REQUIRED since v0.26: random secret of at least 32 characters, Homebox will not start without it. Generate one in the Unraid terminal with: openssl rand -base64 48 - Keep the same value afterwards, changing it invalidates all issued API keys." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Mode" Target="HBOX_MODE" Default="production" Mode="" Description="application mode used for runtime behavior can be one of: development, production" Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
   <Config Name="Auto Increment Asset IDs" Target="HBOX_OPTIONS_AUTO_INCREMENT_ASSET_ID" Default="true" Mode="" Description="auto increments the asset_id field for new items" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Web Read Timeout" Target="HBOX_WEB_READ_TIMEOUT" Default="10s" Mode="" Description="Read timeout of HTTP sever" Type="Variable" Display="advanced" Required="false" Mask="false">10s</Config>
@@ -36,9 +36,13 @@
   <Config Name="Mail Host" Target="HBOX_MAILER_HOST" Default="" Mode="" Description="email host to use, if not set no email provider will be used" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Mailer Port" Target="HBOX_MAILER_PORT" Default="587" Mode="" Description="email port to use" Type="Variable" Display="advanced" Required="false" Mask="false">587</Config>
   <Config Name="Mailer Username" Target="HBOX_MAILER_USERNAME" Default="" Mode="" Description="email user to use" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Mailer Password" Target="HBOX_MAILER_PASSWORD" Default="" Mode="" Description="email password to use" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Mailer Password" Target="HBOX_MAILER_PASSWORD" Default="" Mode="" Description="email password to use" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Mailer Sender Address" Target="HBOX_MAILER_FROM" Default="" Mode="" Description="email from address to use" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Changes>### 2026.06.13
+  <Changes>### 2026.12.15
+  - Auth API Key Pepper is now always visible: it was required but hidden, so Apply did nothing on a new install
+  - Fix variable name HBOX_OPTIONS_GITHUB_RELEASE_CHECK
+  - Mailer Password is now masked
+### 2026.06.13
   - Added new environment variables for HBOX_AUTH_API_KEY_PEPPER
 ### 2025.09.30
   - Fix Typo HBOX_MODE
