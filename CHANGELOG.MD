@@ -4,6 +4,8 @@ All major changes to this project will be documented here.
 ### 2026.12.14
 - **hydroqc2mqtt**
   - Deprecated: upstream project archived by its developer, no longer works since Hydro-Québec requires MFA. Replaced by the hydroqc-ha Home Assistant integration
+- **wallos**
+  - New optional SSRF Allowlist field (SSRF_ALLOWLIST, advanced view): lets Wallos reach webhook, SMTP and OIDC servers on your private network. Left empty, the allowlist of the Admin page is used as before
 ### 2026.11.29
 - **proxmox-backup-server**
   - Image switched to the maintained fork ghcr.io/marcinmajsc/pve-backup-server-dockerfiles (PBS 4.2.14); ayufan image no longer updated since PBS 4.2.0. Same paths and settings, existing installs keep their data
